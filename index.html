@@ -140,7 +140,7 @@
 
   /* PRICING */
   .pricing h2{max-width:14ch;margin-bottom:.8rem}
-  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .pgrid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:48px;max-width:420px;margin-left:auto;margin-right:auto}
   .pc{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:34px 30px;position:relative;display:flex;flex-direction:column}
   .pc.pop{border-color:var(--gold)}
   .pc .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#241c08;font-size:.62rem;font-weight:700;letter-spacing:2px;padding:.35rem 1rem;border-radius:100px;text-transform:uppercase}
@@ -375,7 +375,7 @@
         <div class="in">
           <div class="n">01</div>
           <h3>Residential Garage Flooring</h3>
-          <p>Showroom-quality chipped, metallic, or polyaspartic chipped finishes for your home garage.</p>
+          <p>Showroom-quality epoxy and polyaspartic flake finishes for your home garage — durable, easy to clean, and built to last.</p>
           <a href="#contact" class="lm">Learn More →</a>
         </div>
       </div>
@@ -401,8 +401,8 @@
         <div class="ph" style="background-image:url('chips.jpg')"></div>
         <div class="in">
           <div class="n">04</div>
-          <h3>Metallics &amp; Decorative</h3>
-          <p>Stunning "stratus cloud" and marbled effects. The statement floor that makes an impact.</p>
+          <h3>Patio &amp; Outdoor Flake</h3>
+          <p>The same UV-stable polyaspartic flake finish for patios, driveways, pool decks, and walkways. Never yellows.</p>
           <a href="#contact" class="lm">Learn More →</a>
         </div>
       </div>
@@ -434,45 +434,18 @@
     <h2>Highest Quality. Expert Installation.</h2>
     <p class="body">Residential pricing starts at $3,000 minimum.</p>
     <div class="pgrid">
-      <div class="pc">
-        <div class="nm">Chipped Style Epoxy</div>
-        <div class="pr">$5.50 <span>/ sq ft</span></div>
-        <ul>
-          <li>100% solids, oil-based epoxy</li>
-          <li>Incredible professional-grade shine</li>
-          <li>Excellent chemical resistance</li>
-          <li>No black tire marks</li>
-          <li>Commercial-grade quality</li>
-          <li>2-day installation</li>
-        </ul>
-        <a href="#contact" class="btn btn-g">Get a Quote</a>
-      </div>
       <div class="pc pop">
-        <span class="tag">Most Popular</span>
-        <div class="nm">Polyaspartic Chipped</div>
+        <div class="nm">Polyaspartic Flake Flooring</div>
         <div class="pr">$6.50 <span>/ sq ft</span></div>
         <ul>
           <li>UV stable, never yellows</li>
           <li>Most slip resistant</li>
+          <li>Incredible professional-grade shine</li>
+          <li>Excellent chemical resistance</li>
           <li>Suitable for patios &amp; driveways</li>
-          <li>More scratch resistant than epoxy</li>
-          <li>Fast cure time</li>
-          <li>Indoor &amp; outdoor use</li>
+          <li>Indoor &amp; outdoor · 2-day install</li>
         </ul>
         <a href="#contact" class="btn btn-o">Get a Quote</a>
-      </div>
-      <div class="pc">
-        <div class="nm">Metallics Epoxy</div>
-        <div class="pr">$7.50 <span>/ sq ft</span></div>
-        <ul>
-          <li>Stunning stratus cloud effect</li>
-          <li>Unique statement floor</li>
-          <li>100% solids, 2–3x thick coat</li>
-          <li>Exceptional chemical resistance</li>
-          <li>Very easy to clean</li>
-          <li>Master installer required</li>
-        </ul>
-        <a href="#contact" class="btn btn-g">Get a Quote</a>
       </div>
     </div>
     <p class="pnote">Commercial &amp; industrial pricing varies by project. <a href="#contact">Contact us</a> for a custom quote.</p>
@@ -487,11 +460,7 @@
     <div class="sqft" id="sqOut">500</div>
     <div class="sqft-l">Square Feet</div>
     <input type="range" id="sq" min="100" max="3000" step="50" value="500" aria-label="Square footage">
-    <div class="opts">
-      <div class="opt on" data-rate="5.50"><b>Chipped Epoxy</b><span>$5.50 / sq ft</span></div>
-      <div class="opt" data-rate="6.50"><b>Polyaspartic Chipped</b><span>$6.50 / sq ft</span></div>
-      <div class="opt" data-rate="7.50"><b>Metallics Epoxy</b><span>$7.50 / sq ft</span></div>
-    </div>
+    <p style="color:var(--gold);font-family:'Anton';text-transform:uppercase;letter-spacing:2px;font-size:1rem;margin-bottom:26px">Polyaspartic Flake · $6.50 / sq ft</p>
     <div class="box">
       <div class="l">Estimated Project Cost</div>
       <div class="v" id="costOut">$3,000</div>
@@ -573,7 +542,6 @@
             <select id="sub" name="subject">
               <option>Garage floor quote</option>
               <option>Commercial / industrial quote</option>
-              <option>Metallic / decorative floor</option>
               <option>Patio or driveway coating</option>
               <option>Concrete repair / prep</option>
               <option>Something else</option>
@@ -614,7 +582,7 @@
         <h4>Services</h4>
         <a href="#services">Garage Floors</a>
         <a href="#services">Commercial Flooring</a>
-        <a href="#services">Metallics &amp; Decorative</a>
+        <a href="#services">Patio &amp; Outdoor Flake</a>
         <a href="#services">Patio &amp; Outdoor</a>
         <a href="#process">Our Process</a>
       </div>
@@ -668,7 +636,7 @@
   });
   // cost estimator
   var sq=document.getElementById('sq'),sqOut=document.getElementById('sqOut'),costOut=document.getElementById('costOut');
-  var rate=5.50, MIN=3000;
+  var rate=6.50, MIN=3000;
   function calc(){
     var n=parseInt(sq.value,10);
     sqOut.textContent=n.toLocaleString();
